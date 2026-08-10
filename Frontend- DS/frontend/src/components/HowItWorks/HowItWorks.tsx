@@ -1,67 +1,69 @@
-function HowItWorks() {
-  const steps = [
-    {
-      number: "01",
-      title: "Tell Digital Saathi",
-      description:
-        "Simply explain what you need in normal language. No complicated government terminology.",
-      icon: "💬",
-    },
-    {
-      number: "02",
-      title: "AI Understands",
-      description:
-        "Our AI understands your requirement and finds the relevant information, process or service.",
-      icon: "🧠",
-    },
-    {
-      number: "03",
-      title: "Get Clear Guidance",
-      description:
-        "Receive simple step-by-step guidance, documents required and important information.",
-      icon: "✨",
-    },
-  ];
+const steps = [
+  {
+    number: "01",
+    icon: "💬",
+    title: "Ask naturally",
+    description:
+      "Tell Digital Saathi what you need in simple everyday language.",
+  },
+  {
+    number: "02",
+    icon: "🧠",
+    title: "Saathi understands",
+    description:
+      "The system understands your question and identifies the relevant category.",
+  },
+  {
+    number: "03",
+    icon: "🎯",
+    title: "Get relevant guidance",
+    description:
+      "Receive structured information, eligibility details and next steps.",
+  },
+  {
+    number: "04",
+    icon: "🚀",
+    title: "Take action",
+    description:
+      "Follow the required steps, documents and official application process.",
+  },
+];
 
+export default function HowItWorks() {
   return (
-    <section
-      id="how-it-works"
-      className="min-h-screen bg-black px-6 py-24 text-white"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-cyan-400">
-            HOW IT WORKS
-          </p>
+    <section id="how-it-works" className="ds-section relative overflow-hidden">
+      <div className="ds-container">
+        <div className="ds-section-header">
+          <span className="ds-eyebrow">✦ How It Works</span>
 
-          <h2 className="text-4xl font-bold md:text-6xl">
-            Government services,
-            <span className="text-cyan-400"> made simple.</span>
+          <h2 className="ds-title">
+            From confusion
+            <br />
+            <span className="text-cyan-300">to clarity.</span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-400">
-            Digital Saathi turns complicated processes into simple,
-            understandable steps.
+          <p className="ds-description">
+            Digital Saathi is designed to make complicated digital and
+            government processes easier to understand.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <div
-              key={step.number}
-              className="group rounded-3xl border border-white/10 bg-white/[0.04] p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-cyan-400/[0.06]"
-            >
+            <div key={step.number} className="ds-card group relative p-6">
               <div className="mb-8 flex items-center justify-between">
-                <span className="text-5xl">{step.icon}</span>
+                <div className="text-3xl">{step.icon}</div>
 
-                <span className="text-sm font-bold text-cyan-400">
+                <span className="text-sm font-bold text-cyan-300/60">
                   {step.number}
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold">{step.title}</h3>
+              <h3 className="text-xl font-bold text-white">{step.title}</h3>
 
-              <p className="mt-4 leading-7 text-gray-400">{step.description}</p>
+              <p className="mt-3 text-sm leading-7 text-white/45">
+                {step.description}
+              </p>
             </div>
           ))}
         </div>
@@ -69,5 +71,3 @@ function HowItWorks() {
     </section>
   );
 }
-
-export default HowItWorks;

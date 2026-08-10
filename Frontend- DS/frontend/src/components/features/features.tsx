@@ -1,64 +1,101 @@
+const features = [
+  {
+    title: "AI Government Assistant",
+    description:
+      "Get simple guidance about government services, schemes and citizen processes.",
+    icon: "🤖",
+    tag: "AI Assistant",
+  },
+  {
+    title: "Document Assistance",
+    description:
+      "Understand documents, forms and important information without complicated language.",
+    icon: "📄",
+    tag: "Documents",
+  },
+  {
+    title: "Scheme Discovery",
+    description:
+      "Find relevant government schemes and understand their basic eligibility and process.",
+    icon: "🏛️",
+    tag: "Schemes",
+  },
+  {
+    title: "Smart Guidance",
+    description:
+      "Ask questions naturally and get structured, easy-to-understand answers.",
+    icon: "✨",
+    tag: "Smart AI",
+  },
+];
+
 export default function Features() {
-  const features = [
-    {
-      title: "AI Government Assistant",
-      description:
-        "Get simple guidance about government services, schemes and citizen processes.",
-      icon: "🤖",
-    },
-    {
-      title: "Document Assistance",
-      description:
-        "Understand documents, forms and important information without complicated language.",
-      icon: "📄",
-    },
-    {
-      title: "Scheme Discovery",
-      description:
-        "Find relevant government schemes and understand their basic eligibility and process.",
-      icon: "🏛️",
-    },
-    {
-      title: "Smart Guidance",
-      description:
-        "Ask questions naturally and get structured, easy-to-understand answers.",
-      icon: "✨",
-    },
-  ];
-
   return (
-    <section id="features" className="bg-black px-6 py-24 text-white">
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-            Powerful Features
-          </p>
+    <section id="features" className="ds-section relative overflow-hidden">
+      <div className="absolute left-0 top-1/3 h-72 w-72 rounded-full bg-cyan-400/5 blur-[120px]" />
+      <div className="absolute right-0 bottom-0 h-72 w-72 rounded-full bg-purple-500/5 blur-[120px]" />
 
-          <h2 className="mt-4 text-4xl font-bold md:text-5xl">
+      <div className="ds-container relative z-10">
+        <div className="ds-section-header">
+          <span className="ds-eyebrow">✦ Powerful Features</span>
+
+          <h2 className="ds-title">
             One Digital Saathi.
             <br />
-            Many Everyday Problems.
+            <span className="bg-gradient-to-r from-white via-cyan-200 to-blue-400 bg-clip-text text-transparent">
+              Many Everyday Problems.
+            </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-gray-400">
+          <p className="ds-description">
             Everything you need to understand digital services, government
-            processes and important citizen information.
+            processes and important citizen information — without unnecessary
+            complexity.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:-translate-y-1 hover:border-cyan-400/40"
+              className={`ds-card ds-fade-up ds-delay-${Math.min(
+                index + 1,
+                3,
+              )} group relative overflow-hidden p-6`}
             >
-              <div className="text-4xl">{feature.icon}</div>
+              <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-400/5 blur-2xl transition group-hover:bg-cyan-400/15" />
 
-              <h3 className="mt-6 text-xl font-semibold">{feature.title}</h3>
+              <div className="relative">
+                <div className="mb-7 flex items-center justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-3xl transition group-hover:scale-105 group-hover:border-cyan-300/30">
+                    {feature.icon}
+                  </div>
 
-              <p className="mt-3 text-sm leading-6 text-gray-400">
-                {feature.description}
-              </p>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] font-semibold text-white/40">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300/80">
+                  {feature.tag}
+                </span>
+
+                <h3 className="mt-3 text-xl font-bold text-white">
+                  {feature.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-white/45">
+                  {feature.description}
+                </p>
+
+                <a
+                  href="#assistant"
+                  className="mt-6 inline-flex items-center text-sm font-semibold text-cyan-300 transition group-hover:gap-2"
+                >
+                  Explore
+                  <span className="ml-1">→</span>
+                </a>
+              </div>
             </div>
           ))}
         </div>
