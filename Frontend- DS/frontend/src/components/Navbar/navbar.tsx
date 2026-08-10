@@ -6,6 +6,9 @@ export default function Navbar() {
   const links = [
     { label: "Home", href: "#home" },
     { label: "Features", href: "#features" },
+    { label: "Assistant", href: "#assistant" },
+    { label: "Schemes", href: "#schemes" },
+    { label: "Scholarships", href: "#scholarships" },
     { label: "Pricing", href: "#pricing" },
     { label: "Contact", href: "#contact" },
   ];

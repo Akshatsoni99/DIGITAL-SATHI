@@ -1,41 +1,63 @@
-function Footer() {
+const footerLinks = [
+  { label: "Home", href: "#home" },
+  { label: "Features", href: "#features" },
+  { label: "Assistant", href: "#assistant" },
+  { label: "Schemes", href: "#schemes" },
+  { label: "Scholarships", href: "#scholarships" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Contact", href: "#contact" },
+];
+
+export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-black px-6 py-10 text-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
-        <div>
-          <div className="text-xl font-bold text-cyan-400">
-            DIGITAL SATHI 🚀
+    <footer className="border-t border-white/10 bg-black/30">
+      <div className="ds-container py-14">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
+          <div>
+            <a href="#home" className="text-xl font-black tracking-tight">
+              <span className="text-cyan-300">DIGITAL</span>{" "}
+              <span className="text-white">SATHI</span> 🚀
+            </a>
+
+            <p className="mt-4 max-w-md text-sm leading-7 text-white/35">
+              Making digital services, government information and citizen
+              assistance easier to understand.
+            </p>
           </div>
 
-          <p className="mt-2 text-sm text-gray-500">
-            Your AI-powered digital companion.
+          <div>
+            <p className="text-sm font-bold text-white">Explore</p>
+
+            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3">
+              {footerLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-white/40 transition hover:text-cyan-300"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/25 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} Digital Saathi. All rights reserved.
           </p>
+
+          <div className="flex gap-5">
+            <a href="#home" className="hover:text-white/60">
+              Privacy
+            </a>
+
+            <a href="#home" className="hover:text-white/60">
+              Terms
+            </a>
+          </div>
         </div>
-
-        <div className="flex gap-6 text-sm text-gray-400">
-          <a href="#home" className="transition hover:text-cyan-400">
-            Home
-          </a>
-
-          <a href="#features" className="transition hover:text-cyan-400">
-            Features
-          </a>
-
-          <a href="#pricing" className="transition hover:text-cyan-400">
-            Pricing
-          </a>
-
-          <a href="#contact" className="transition hover:text-cyan-400">
-            Contact
-          </a>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-6 text-center text-sm text-gray-600">
-        © 2026 Digital Saathi. All rights reserved.
       </div>
     </footer>
   );
 }
-
-export default Footer;

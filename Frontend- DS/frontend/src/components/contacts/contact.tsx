@@ -1,55 +1,101 @@
-function Contact() {
+export default function Contact() {
   return (
-    <section id="contact" className="bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-10 md:grid-cols-2">
+    <section id="contact" className="ds-section">
+      <div className="ds-container">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-              CONTACT
-            </p>
+            <span className="ds-eyebrow">✦ Contact</span>
 
-            <h2 className="text-4xl font-bold md:text-5xl">
-              Need help?
-              <span className="text-cyan-400"> Talk to us.</span>
+            <h2 className="ds-title">
+              Have something
+              <span className="block text-cyan-300">to say?</span>
             </h2>
 
-            <p className="mt-6 max-w-lg leading-8 text-gray-400">
-              Have a question, suggestion or feedback? Send us a message.
+            <p className="ds-description mx-0">
+              Found an issue, have an idea or want to work with Digital Saathi?
+              Send us a message.
             </p>
+
+            <div className="mt-8 space-y-4">
+              <div className="ds-card p-5">
+                <div className="text-sm text-white/35">Email</div>
+                <div className="mt-1 font-semibold text-white">
+                  hello@digitalsaathi.ai
+                </div>
+              </div>
+
+              <div className="ds-card p-5">
+                <div className="text-sm text-white/35">Response</div>
+                <div className="mt-1 font-semibold text-white">
+                  We aim to respond as soon as possible.
+                </div>
+              </div>
+            </div>
           </div>
 
-          <form className="rounded-3xl border border-white/10 bg-white/[0.04] p-7">
-            <div className="space-y-5">
+          <form
+            onSubmit={(event) => event.preventDefault()}
+            className="ds-card p-6 md:p-8"
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              <div>
+                <label className="mb-2 block text-sm font-medium text-white/60">
+                  Name
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/20 focus:border-cyan-300/40"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-sm font-medium text-white/60">
+                  Email
+                </label>
+
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/20 focus:border-cyan-300/40"
+                />
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <label className="mb-2 block text-sm font-medium text-white/60">
+                Subject
+              </label>
+
               <input
                 type="text"
-                placeholder="Your name"
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-cyan-400/50"
+                placeholder="How can we help?"
+                className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/20 focus:border-cyan-300/40"
               />
+            </div>
 
-              <input
-                type="email"
-                placeholder="Your email"
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-cyan-400/50"
-              />
+            <div className="mt-5">
+              <label className="mb-2 block text-sm font-medium text-white/60">
+                Message
+              </label>
 
               <textarea
-                rows={5}
-                placeholder="Your message"
-                className="w-full resize-none rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-cyan-400/50"
+                rows={6}
+                placeholder="Tell us what's on your mind..."
+                className="w-full resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/20 focus:border-cyan-300/40"
               />
-
-              <button
-                type="button"
-                className="w-full rounded-xl bg-cyan-400 px-5 py-3 font-bold text-black transition hover:bg-cyan-300"
-              >
-                Send Message
-              </button>
             </div>
+
+            <button
+              type="submit"
+              className="mt-6 w-full rounded-xl bg-cyan-300 px-5 py-3.5 text-sm font-bold text-black transition hover:bg-cyan-200"
+            >
+              Send Message →
+            </button>
           </form>
         </div>
       </div>
     </section>
   );
 }
-
-export default Contact;
