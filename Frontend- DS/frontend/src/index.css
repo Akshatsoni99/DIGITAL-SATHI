@@ -1,27 +1,5 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: #000;
-  color: white;
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-}
-
-::selection {
-  background: rgba(34, 211, 238, 0.3);
-  color: white;
-}
-
-section {
-  scroll-margin-top: 90px;
-}
+@import "./styles/variables.css";
+@import "./styles/animations.css";
+@import "./styles/global.css";
